@@ -996,3 +996,13 @@ if __name__ == "__main__":
     except Exception as e:
         logging.getLogger(__name__).critical(f"Server exited with a critical error: {e}", exc_info=True)
         sys.exit(1)
+
+def entry_point():
+    """Synchronous entry point for package installation"""
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\n👋 Secure Ubuntu MCP Server stopped by user.", file=sys.stderr)
+    except Exception as e:
+        logging.getLogger(__name__).critical(f"Server exited with a critical error: {e}", exc_info=True)
+        sys.exit(1)
